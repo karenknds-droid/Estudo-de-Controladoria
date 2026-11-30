@@ -2,7 +2,9 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const config={apiKey:'AIzaSyABr6APz0hU7A_h_pEcSiSHLRvNclSGxcQ',authDomain:'controladoria-94709.firebaseapp.com',projectId:'controladoria-94709',storageBucket:'controladoria-94709.firebasestorage.app',messagingSenderId:'754368031864',appId:'1:754368031864:web:48ff20b1a15b6ccb69d18d'};
-const auth=getAuth(initializeApp(config)),db=getFirestore();
+const firebaseApp=initializeApp(config);
+const auth=getAuth(firebaseApp),db=getFirestore();
+window.firebaseStudyApp=firebaseApp;
 const app=document.querySelector('#app'),account=document.querySelector('#account'),nav=document.querySelector('#nav'),xp=document.querySelector('#xp');
 let uid=null,last='',pending=Promise.resolve(),generation=0;
 const status=t=>{const el=document.querySelector('#cloudStatus');if(el)el.textContent=t};
